@@ -11,6 +11,7 @@ weight = 1
 [params.author]
   name = "Tyson Myhres"
   image = "img/author-placeholder.jpg"
+  # Note: Image should be in assets/img/ for Hugo processing
   headline = "Building things that think."
   bio = "Tech founder & software engineer specializing in AI systems. I build intelligent software that works in the real world — less hype, more shipping."
   links = [
