@@ -1,8 +1,10 @@
 ---
-title: "Welcome"
-description: "Ty Myhres - Developer & Creator"
+title: "Tyson Myhres"
+description: "Tech founder & software engineer — Building AI systems that work in the real world"
 ---
 
-Hey, I'm Ty. I build things on the internet.
+Tech founder. Software engineer. Building **agentic AI systems** that actually work.
 
-Check out my [blog](/blog) for thoughts and experiments, or see what I've been [working on](/work).
+Less hype. More shipping.
+
+Check out my [writing](/blog) or see what I've been [building](/work).

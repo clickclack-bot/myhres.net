@@ -9,13 +9,12 @@ weight = 1
   isoCode = "en"
 
 [params.author]
-  name = "Ty Myhres"
-  # image = "img/author.jpg"
-  headline = "Developer & Creator"
-  bio = "Building things on the internet."
+  name = "Tyson Myhres"
+  image = "img/author-placeholder.jpg"
+  headline = "Building things that think."
+  bio = "Tech founder & software engineer specializing in AI systems. I build intelligent software that works in the real world — less hype, more shipping."
   links = [
-    # { github = "https://github.com/tmyhres" },
-    # { twitter = "https://twitter.com/tmyhres" },
-    # { linkedin = "https://linkedin.com/in/tmyhres" },
-    # { email = "mailto:ty@myhres.net" },
+    { github = "https://github.com/tmyhres" },
+    { linkedin = "https://linkedin.com/in/tmyhres" },
+    { email = "mailto:ty@myhres.net" },
   ]

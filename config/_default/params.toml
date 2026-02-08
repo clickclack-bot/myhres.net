@@ -1,9 +1,9 @@
 # -- Theme Options --
 # myhres.net configuration
 
-colorScheme = "blowfish"
+colorScheme = "myhres"
 defaultAppearance = "dark"
-autoSwitchAppearance = true
+autoSwitchAppearance = false
 
 enableSearch = true
 enableCodeCopy = true
@@ -25,7 +25,8 @@ smartTOC = true
   showScrollToTop = true
 
 [homepage]
-  layout = "profile"
+  layout = "background"
+  homepageImage = "img/hero-forest.jpg"
   showRecent = true
   showRecentItems = 6
   showMoreLink = true
@@ -74,3 +75,4 @@ smartTOC = true
   groupByYear = false
   cardView = false
   cardViewScreenWidth = false
+

@@ -5,7 +5,7 @@ theme = "blowfish"
 baseURL = "https://myhres.net/"
 defaultContentLanguage = "en"
 
-title = "Ty Myhres"
+title = "Tyson Myhres — AI & Engineering"
 copyright = "© 2026 Ty Myhres"
 
 enableRobotsTXT = true

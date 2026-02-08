@@ -1,0 +1,60 @@
+/* myhres.css - PNW Coastal Fortification aesthetic */
+/* Slate + Ocean Blue + Forest Green | Moody minimal */
+
+:root {
+  --color-neutral: 240, 240, 240;
+  /* Ocean Blue - primary */
+  --color-primary-200: 125, 175, 195;
+  --color-primary-300: 95, 155, 180;
+  --color-primary-400: 65, 130, 160;
+  --color-primary-500: 65, 130, 160;
+  --color-primary-600: 45, 105, 135;
+  /* Forest Green - secondary */
+  --color-secondary-200: 120, 160, 130;
+  --color-secondary-300: 85, 135, 100;
+  --color-secondary-400: 60, 110, 75;
+  --color-secondary-500: 60, 110, 75;
+  --color-secondary-600: 45, 90, 60;
+}
+
+.dark {
+  /* Slate dark - like coastal fog at dusk */
+  --color-neutral: 18, 22, 26;
+  --color-neutral-50: 12, 15, 18;
+  --color-neutral-100: 22, 27, 32;
+  --color-neutral-200: 32, 38, 45;
+  --color-neutral-300: 50, 58, 68;
+  --color-neutral-400: 90, 100, 112;
+  --color-neutral-500: 130, 140, 150;
+  --color-neutral-600: 170, 178, 186;
+  --color-neutral-700: 200, 206, 212;
+  --color-neutral-800: 225, 228, 232;
+  --color-neutral-900: 242, 244, 246;
+  /* Ocean Blue primary - muted, sophisticated */
+  --color-primary-200: 140, 185, 205;
+  --color-primary-300: 105, 160, 185;
+  --color-primary-400: 75, 140, 170;
+  --color-primary-500: 105, 160, 185;
+  --color-primary-600: 140, 185, 205;
+  /* Forest Green secondary - mossy, natural */
+  --color-secondary-200: 130, 175, 145;
+  --color-secondary-300: 95, 150, 115;
+  --color-secondary-400: 70, 125, 90;
+  --color-secondary-500: 95, 150, 115;
+  --color-secondary-600: 130, 175, 145;
+}
+
+.light {
+  /* Misty light - soft, not harsh */
+  --color-neutral: 248, 250, 252;
+  --color-neutral-50: 255, 255, 255;
+  --color-neutral-100: 244, 247, 250;
+  --color-neutral-200: 228, 234, 240;
+  --color-neutral-300: 200, 210, 220;
+  --color-neutral-400: 150, 162, 175;
+  --color-neutral-500: 105, 118, 132;
+  --color-neutral-600: 75, 88, 102;
+  --color-neutral-700: 55, 65, 78;
+  --color-neutral-800: 35, 42, 52;
+  --color-neutral-900: 20, 25, 32;
+}
