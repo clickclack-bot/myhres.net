@@ -1,0 +1,180 @@
+# GitHub Actions CI/CD for myhres.net
+# Copy this file to .github/workflows/ci.yml in your repository
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel in-progress runs for the same branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUGO_VERSION: '0.140.2'
+
+jobs:
+  # ============================================
+  # Build Verification
+  # ============================================
+  build:
+    name: Build Site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build
+        run: hugo --minify
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: public/
+          retention-days: 1
+
+  # ============================================
+  # Lighthouse Performance Audit
+  # ============================================
+  lighthouse:
+    name: Lighthouse CI
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: public/
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Lighthouse CI
+        run: npm install -g @lhci/cli@0.13.x
+
+      - name: Run Lighthouse
+        run: |
+          lhci autorun \
+            --collect.staticDistDir=public \
+            --collect.numberOfRuns=3 \
+            --assert.preset=lighthouse:recommended \
+            --assert.assertions.categories:performance=off \
+            --assert.assertions.categories:accessibility=warn \
+            --assert.assertions.categories:best-practices=warn \
+            --assert.assertions.categories:seo=warn
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+
+  # ============================================
+  # HTML Validation
+  # ============================================
+  validate:
+    name: Validate HTML
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: public/
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate HTML
+        run: |
+          npm install -g html-validate
+          html-validate "public/**/*.html" --config '{"extends": ["html-validate:recommended"], "rules": {"no-inline-style": "off", "long-title": "off"}}'
+        continue-on-error: true
+
+  # ============================================
+  # Link Checker
+  # ============================================
+  links:
+    name: Check Links
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: public/
+
+      - name: Link Checker
+        uses: lycheeverse/lychee-action@v1
+        with:
+          args: --verbose --no-progress 'public/**/*.html'
+          fail: false  # Don't fail on broken external links
+
+  # ============================================
+  # Security Scan
+  # ============================================
+  security:
+    name: Security Headers Check
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Wait for Cloudflare deployment
+        run: sleep 60
+
+      - name: Check Security Headers
+        run: |
+          curl -sI https://myhres.net | head -30
+          echo "---"
+          echo "Manual verification recommended at https://securityheaders.com/?q=myhres.net"
+        continue-on-error: true
+
+---
+# Lighthouse CI Configuration
+# Save as lighthouserc.json in repository root
+
+# {
+#   "ci": {
+#     "collect": {
+#       "staticDistDir": "public",
+#       "numberOfRuns": 3
+#     },
+#     "assert": {
+#       "preset": "lighthouse:recommended",
+#       "assertions": {
+#         "categories:performance": ["warn", {"minScore": 0.9}],
+#         "categories:accessibility": ["error", {"minScore": 0.9}],
+#         "categories:best-practices": ["warn", {"minScore": 0.9}],
+#         "categories:seo": ["warn", {"minScore": 0.9}]
+#       }
+#     },
+#     "upload": {
+#       "target": "temporary-public-storage"
+#     }
+#   }
+# }
